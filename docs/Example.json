@@ -1,0 +1,134 @@
+[
+  {
+    "path": "/Example/Studio/Atlas",
+    "size": 8589934592,
+    "kind": 1,
+    "modified": 1796030400
+  },
+  {
+    "path": "/Example/Studio/Atlas/Atlas Field Guide.pdf",
+    "size": 12125135,
+    "kind": 0,
+    "modified": 1795935069
+  },
+  {
+    "path": "/Example/Art/Atlas Cover.png",
+    "size": 5930123,
+    "kind": 0,
+    "modified": 1795839302
+  },
+  {
+    "path": "/Example/Music/Atlas Sessions",
+    "size": 436849213,
+    "kind": 1,
+    "modified": 1795743099
+  },
+  {
+    "path": "/Example/Maps/Atlas — Coastlines.svg",
+    "size": 259144,
+    "kind": 0,
+    "modified": 1795646460
+  },
+  {
+    "path": "/Example/Studio/Atlas/Atlas Notes.md",
+    "size": 8491,
+    "kind": 0,
+    "modified": 1795549385
+  },
+  {
+    "path": "/Example/Film/Atlas Trailer.mov",
+    "size": 1170090211,
+    "kind": 0,
+    "modified": 1795451874
+  },
+  {
+    "path": "/Example/Archives/Atlas 2025.zip",
+    "size": 2453842140,
+    "kind": 0,
+    "modified": 1795353927
+  },
+  {
+    "path": "/Example/Dev/atlas-core",
+    "size": 52681963,
+    "kind": 1,
+    "modified": 1795255544
+  },
+  {
+    "path": "/Example/Dev/atlas-core/src/atlas_search.rs",
+    "size": 5609,
+    "kind": 0,
+    "modified": 1795156725
+  },
+  {
+    "path": "/Example/Maps/Atlas — City Lights.heic",
+    "size": 3287456,
+    "kind": 0,
+    "modified": 1795057470
+  },
+  {
+    "path": "/Example/Studio/Atlas/Atlas Index.csv",
+    "size": 543266,
+    "kind": 0,
+    "modified": 1794957779
+  },
+  {
+    "path": "/Example/Books/Atlas of Stars.epub",
+    "size": 18575815,
+    "kind": 0,
+    "modified": 1794857652
+  },
+  {
+    "path": "/Example/Music/Atlas Sessions/Atlas Theme.wav",
+    "size": 65834146,
+    "kind": 0,
+    "modified": 1794757089
+  },
+  {
+    "path": "/Example/Maps/Atlas — Northern Range.tiff",
+    "size": 89647568,
+    "kind": 0,
+    "modified": 1794656090
+  },
+  {
+    "path": "/Example/Studio/Atlas/Atlas Pages.key",
+    "size": 43721920,
+    "kind": 0,
+    "modified": 1794554655
+  },
+  {
+    "path": "/Example/Dev/atlas-core/tests/atlas_routes.rs",
+    "size": 15368,
+    "kind": 0,
+    "modified": 1794452784
+  },
+  {
+    "path": "/Example/Studio/Atlas/Atlas Resources",
+    "size": 2159876531,
+    "kind": 1,
+    "modified": 1794350477
+  },
+  {
+    "path": "/Example/Photos/Atlas — Night Sky.jpg",
+    "size": 4968321,
+    "kind": 0,
+    "modified": 1794247734
+  },
+  {
+    "path": "/Example/Design/Atlas Symbols.svg",
+    "size": 79213,
+    "kind": 0,
+    "modified": 1794144555
+  },
+  {
+    "path": "/Example/Studio/Sketches.pdf",
+    "size": 11989076,
+    "kind": 0,
+    "modified": 1794040940
+  },
+  {
+    "path": "/Example/Dev/atlas-core/src/lib.rs",
+    "size": 2193,
+    "kind": 0,
+    "modified": 1793936889
+  }
+]

@@ -1,0 +1,13 @@
+/work/
+/target/
+/.all/
+/All.app/
+/All-*.dmg
+/All-*.dmg.sha256
+/engine/target/
+/locale/target/
+/assets/*
+!/assets/All.icns
+*.local
+.DS_Store
+._*

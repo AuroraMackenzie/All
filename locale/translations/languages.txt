@@ -1,0 +1,10 @@
+English	en	English
+Spanish	es	Español
+Simplified	zh-Hans	简体中文
+Traditional	zh-Hant	繁體中文
+Italian	it	Italiano
+French	fr	Français
+German	de	Deutsch
+Portuguese	pt-BR	Português (Brasil)
+Japanese	ja	日本語
+Korean	ko	한국어

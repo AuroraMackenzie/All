@@ -1,0 +1,65 @@
+[package]
+name = "all-search"
+authors = ["Mackenzie Yao"]
+version = "1.1.0"
+license = "AGPL-3.0-only"
+repository = "https://github.com/AuroraMackenzie/All"
+description = "Native indexed file search for Apple silicon Macs"
+publish = false
+edition = "2024"
+default-run = "All"
+autobins = false
+
+[[bin]]
+name = "All"
+path = "src/main.rs"
+
+[[bin]]
+name = "bundle"
+path = "src/bin/bundle.rs"
+
+[[bin]]
+name = "all-cli"
+path = "src/compat/main.rs"
+
+[dependencies]
+all-locale = { path = "locale" }
+fsearch = { path = "engine" }
+libc = "0.2"
+rayon = "1.12"
+memchr = "2.8"
+regex = "1.13"
+serde = {version="1",features=["derive","rc"]}
+serde_json = "1"
+chrono = {version="0.4",default-features=false,features=["std"]}
+unicode-normalization = "0.1"
+png = "0.18"
+sha2 = "0.10"
+objc2 = "0.6"
+objc2-foundation = {version="0.3",default-features=false,features=["std","NSString","NSObject","NSGeometry","NSRange","objc2-core-foundation"]}
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[[bin]]
+name="verify"
+path="src/bin/verify.rs"
+
+[[bin]]
+name="notices"
+path="src/bin/notices.rs"
+
+[[bin]]
+name="profile"
+path="src/bin/profile.rs"
+
+[[bin]]
+name="dmg"
+path="src/bin/dmg.rs"
+
+[[bin]]
+name="report"
+path="src/bin/report.rs"
