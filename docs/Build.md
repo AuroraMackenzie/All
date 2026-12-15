@@ -43,6 +43,18 @@ target/release/verify 1000000 --typing
 
 The list query should return 20 rows. The last two commands exercise real temporary directories and a deterministic million-file fixture, respectively. See [benchmarks](Benchmarks.md) for the larger workloads. Use `cargo clippy --all-targets --locked -- -D warnings` for static checks, repeating with each nested manifest.
 
+## Check volume changes
+
+With `All.app` in the project root, the optional [drive check](../examples/drive_check.rs) mounts temporary HFS+ disk images using `hdiutil`. It reads the system mount table to test automatic discovery. The app itself runs with explicit roots inside the images and separate settings in `work/`. The test detaches its volumes and removes its own fixture on success.
+
+```sh
+cargo run --locked --example drive_check -- --test-images
+```
+
+The check starts with two mounted volumes. A five-byte file has two hard links under overlapping roots. A second volume holds seven bytes. Both links must be searchable while the total remains 12 bytes. Extending the shared file to 12 bytes raises the total to 19. The test ejects the second volume, attaches a different image under its old name, reconnects the original and finally ejects both. It verifies paths, online roots and sizes after each change. This exercises actual macOS mounts. Physical cable removal and hardware failures remain untested.
+
+The [archive benchmark](Archives.md) and this drive check are additional tools on `main`. They use the search implementation shipped in 1.1.0.
+
 ## Maintenance
 
 - `target/release/notices` regenerates the dependency notices from Cargo metadata and local license texts. Inspect changes before shipping.

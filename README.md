@@ -63,13 +63,17 @@ Press **Space** for Quick Look, **⌘R** to show a result in Finder and **⌥⌘
 
 ## The 1 ms test
 
-**All returned 18,332,755 matches from a prepared index of 20 million synthetic files in 0.190 ms at the median.** The query `file: !ext:txt` builds a compact, scrollable result. All 31 timed runs were checked against a second implementation, including every matching file ID in order.
+**All found 131,236,875 matches in a prepared archive of 149,985,000 synthetic files.** On an M3 Pro, `file: !ext:txt` took **0.741 ms at the median** and 14.011 ms at P95. Twenty of 31 warm queries finished within 1 ms. At 33 million files, all 31 did.
 
-A separate test isolates the bitmap filter. Its fastest run at the largest passing size processed **234 million synthetic metadata rows in 0.972 ms**, retaining 198,348,577. At that size 3 of 31 runs met the budget. The largest size whose **median** met it was **207 million rows**. These numbers exclude disk scanning, index setup and drawing.
+<a href="docs/Archive.gif"><img src="docs/Archive.gif" width="100%" alt="Full HD archive benchmark at 14 sizes, including the first call, warm timings and checks against every ordered result ID"></a>
 
-<a href="docs/Limit.gif"><img src="docs/Limit.gif" width="100%" alt="Full HD recording of the application query and 25 bitmap filter sizes, with timing percentiles and accuracy checks"></a>
+[Archive test and raw samples](docs/Archives.md) · [Still image](docs/Archive.png) · [Lossless animation](docs/Archive.apng) · [Four-worker run](docs/Archive-4.gif)
 
-[Still image](docs/Limit.png) · [Lossless animation](docs/Limit.apng) · [Measurements and reproduction](docs/Benchmarks.md) · [Algorithms and research](docs/Algorithms.md)
+The archive repeats filenames across distinct paths. With [20 million more varied files](docs/Benchmarks.md), the same filter found 18,332,755 matches in **0.190 ms at the median**. All 101 individual filename searches returned the intended file, with a median of **0.181 ms**.
+
+Both tests time the query through construction of a scrollable result. Indexing, drawing and exporting paths take additional time. A [separate bitmap test](docs/Limit.gif) reached 234 million metadata rows in 0.972 ms on its fastest pass at that size. Three of 31 runs met the budget.
+
+[Measurements and reproduction](docs/Benchmarks.md) · [Algorithms and research](docs/Algorithms.md)
 
 ## What changed in 1.1.0
 

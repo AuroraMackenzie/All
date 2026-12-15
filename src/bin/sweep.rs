@@ -89,7 +89,7 @@ fn next(stages: &[Value]) -> Option<u64> {
     }
     None
 }
-unsafe fn panel(dir: &Path, title: &str, heading: &str) -> View {
+pub(super) unsafe fn panel(dir: &Path, title: &str, heading: &str) -> View {
     let v = View::new(960., 540., 0xffffff);
     v.bar(0., 0., 960., 112., 0xe9f8f6);
     v.icon(19., 10., 93., &dir.join("All.png"));
@@ -101,12 +101,12 @@ unsafe fn panel(dir: &Path, title: &str, heading: &str) -> View {
 fn best(row: &Value) -> u64 {
     row["ns"].as_array().unwrap().iter().map(|n| n.as_u64().unwrap()).min().unwrap()
 }
-unsafe fn label(v: &View, y: f64, first: &str) {
+pub(super) unsafe fn label(v: &View, y: f64, first: &str) {
     for (x, t) in [(40., first), (-460., "Matches"), (-612., "Fastest"), (-765., "Median"), (-918., "P95")] {
         v.text(x, y, 15., 0.31, MUTED, t)
     }
 }
-unsafe fn line(v: &View, y: f64, name: &str, hits: u64, row: &Value, selected: bool) {
+pub(super) unsafe fn line(v: &View, y: f64, name: &str, hits: u64, row: &Value, selected: bool) {
     let ink = if selected { BLUE } else { INK };
     let weight = if selected { 0.31 } else { 0.0 };
     v.bar(40., y, 878., 1., RULE);

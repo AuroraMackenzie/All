@@ -1,5 +1,5 @@
-//! Draw the public benchmark in a real AppKit view. The only input is the
-//! JSON emitted by "verify N --scale". No terminal, desktop or file paths.
+//! Capture synthetic measurements in a native AppKit view using the
+//! verify JSON, an archive test or a saved replay. No screen recording.
 #![allow(unsafe_op_in_unsafe_fn)]
 use objc2::{
     class, msg_send,
@@ -17,6 +17,7 @@ unsafe extern "C" {}
 type Id = Retained<Obj>;
 macro_rules! send {($($t:tt)*)=>{{let _:()=msg_send![$($t)*];}}}
 macro_rules! obj {($($t:tt)*)=>{{let x:Id=msg_send![$($t)*];x}}}
+mod archive;
 mod film;
 mod sweep;
 const INK: u32 = 0x122e36;
@@ -232,7 +233,17 @@ unsafe fn header(d: &Value, dir: &Path, dark: bool) {
 }
 fn main() {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs");
-    let file = std::env::args_os().nth(1).expect("report <benchmark JSON from verify --scale>");
+    let file = std::env::args_os().nth(1).expect("report <benchmark JSON from verify --scale> | --archive");
+    if file == "--archive" {
+        let mode = std::env::args().nth(2);
+        assert!(mode.is_none() || mode.as_deref() == Some("--replay"));
+        objc2::rc::autoreleasepool(|_| unsafe {
+            let app = obj![class!(NSApplication), sharedApplication];
+            let _: bool = msg_send![&*app,setActivationPolicy:1isize];
+            archive::run(&dir, mode.is_some());
+        });
+        return;
+    }
     let data: Value = serde_json::from_slice(&fs::read(file).unwrap()).unwrap();
     assert_eq!(data["version"], env!("CARGO_PKG_VERSION"));
     assert_eq!(data["corpus"], "synthetic");

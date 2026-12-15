@@ -4,6 +4,8 @@
 
 These results come from All 1.1.0 on one 12-core M3 Pro Mac with 18 GB of unified memory, running macOS 26.3.1 and Rust 1.100.1 in release mode. All filenames were generated. The directory test used only temporary files. A query ends when the application has its result set and can look up rows. Building the index, drawing the window, serializing millions of paths and checking answers happen outside the query timer.
 
+For repeated backups, the [archive benchmark](Archives.md) runs a full indexed query at 14 sizes up to 149,985,000 files. It includes first calls, three worker configurations, exact result checks and a [1080p animation](Archive.gif).
+
 ## 1. Searching a prepared index
 
 ![Query times and accuracy](Benchmark.png)
@@ -48,6 +50,7 @@ Each of the 27 frames in the [animation](Limit.gif) captures a native results vi
 
 ## 3. Other checks
 
+- The [volume check](Build.md#check-volume-changes) verified mount detection, nested roots, hard-link updates and a replacement volume at the same path using the packaged app and temporary disk images.
 - On a million-file fixture with 7,813 directories the optimized path matched the exhaustive path on 103 of 103 ordered result sets. The combined digest was `1449d0fca2f469ab`. The typing trace covered 190 steps, with median 0.396 ms and P95 8.740 ms. The 148 steps with at least three characters had median 0.041 ms and P95 2.768 ms. The trace digest was `1d340fbebfdef149`.
 - The [live directory test](../tests/disk.rs) built two temporary roots with 18,432 files and 384 aliases. The initial name index including directory sizes took 116.845 ms. Mapping a saved 1,296,974-byte index and reading the total took 0.158 ms. An update shared across 192 directories became visible in 124.663 ms. The test checked logical totals before and after the write. Warm `folder:` and `folder: size:>0` medians were 1 and 3 microseconds over 51 runs.
 - The synthetic tests measure the specified workloads. More expensive sorting, short first-time searches, regular expressions, full-text scans, file hashing, external storage and access prompts have different costs. Agreement on this test set gives no universal recall guarantee for arbitrary inputs.

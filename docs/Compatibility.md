@@ -22,6 +22,8 @@ All 1.1.0 is a native Rust application for macOS 13 and later on arm64. Its UI c
 - A total is the logical length of unique files, counted by device and inode per ancestor. Independent copies and APFS clones count separately. Allocation, compression and sparse files can make physical disk usage different. Incomplete totals are lower bounds. Predicates requiring an exact size or an upper bound exclude incomplete rows.
 - In automatic mode the name index covers the accessible configured scope. Indexed content focuses on the home folder and local external drives. Selected mode uses the chosen roots. The text index skips binary files and some caches and ignored paths. Typical size limits are 1 MiB for ordinary files and 10 MiB for eligible repository text. Use `content:` in Name mode for a direct check. Fuzzy and indexed text search can return additional pages.
 
+The [image-backed volume test](Build.md#check-volume-changes) verifies automatic discovery and runs the packaged app against selected folders. It covers ejection, a new volume at a previous mount path, reconnection and hard-link size updates. Physical device failure remains outside this test.
+
 ## Code and reference material
 
 **FSearch 0.2.2** by Noah Dunnagan is the Rust implementation at upstream revision `4bc11cef48db33c45cff6578037cadb3a22bdd91`. Its [MIT grant](../engine/LICENSE) is preserved. The fork includes changes made for All in December 2026. The desktop and compatibility commands share the same engine.
