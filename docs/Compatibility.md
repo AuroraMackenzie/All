@@ -38,6 +38,6 @@ The [image-backed volume test](Build.md#check-volume-changes) verifies automatic
 | `locale` | Ten validated message catalogs, display language and menu text |
 | `engine/examples` and `src/bin` | Rust experiments, validation, distribution and benchmark tooling |
 
-**Everything 1.4.1.1032** informed the search conventions. Static PE inspection used the rea project’s PE reader at revision `027df6593531350335d3bb51275d9f0b5dc3bce0`. The ARM64 image reported machine type `0xAA64` and the two outer installers reported `0x014C`. No Windows binaries were run or redistributed. This is an independent implementation of portable behavior. It does not reproduce the original proprietary source, Windows service, NTFS MFT/USN interfaces, drivers, Explorer extensions, tray code or Win32 IPC.
+**Everything 1.4.1.1032** informed the search conventions. The ARM64 image reported machine type `0xAA64` and the two outer installers reported `0x014C`. No Windows binaries were run or redistributed. This is an independent implementation of portable behavior. It does not reproduce the original proprietary source, Windows service, NTFS MFT/USN interfaces, drivers, Explorer extensions, tray code or Win32 IPC.
 
 Testing covered synthetic data, isolated real directories, mount-table simulations, volume replacement, a live file change and native UI controls. Physical hot-unplug of several devices and execution on every supported macOS release have not been tested. See [benchmarks](Benchmarks.md) and [notices](Notices.md).
